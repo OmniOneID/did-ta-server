@@ -62,7 +62,9 @@ export default function MdocIssuerManagementPage() {
           rows={rows}
           columns={[
             { field: "name", headerName: "Issuer", minWidth: 180, flex: 1,
-              renderCell: (p) => <Link component="button" onClick={() => navigate(`/list-settings/mdoc-issuers/${p.row.id}`)}>{p.value || "(missing entity)"}</Link> },
+              // A missing entity keeps this label and link instead of "-", so the detail page stays reachable.
+              valueGetter: (value) => value || "(missing entity)",
+              renderCell: (p) => <Link component="button" onClick={() => navigate(`/list-settings/mdoc-issuers/${p.row.id}`)}>{p.value}</Link> },
             { field: "did", headerName: "DID", minWidth: 200, flex: 1,
               renderCell: (p) => <Tooltip title={p.value || ""}><span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.value || "-"}</span></Tooltip> },
             { field: "docTypes", headerName: "docTypes", minWidth: 240, flex: 1.2, sortable: false,
