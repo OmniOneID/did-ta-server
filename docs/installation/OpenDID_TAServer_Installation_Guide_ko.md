@@ -18,8 +18,8 @@ puppeteer:
 Open DID TA Server Installation Guide
 ==
 
-- Date: 2025-05-29
-- Version: v2.0.0
+- Date: 2026-11-06
+- Version: v3.0.0
 
 목차
 ==
@@ -54,18 +54,20 @@ Open DID TA Server Installation Guide
     - [5.1.5. 서버 설정](#515-서버-설정)
   - [5.2. application-auth.yml](#52-application-authyml)
     - [5.2.1. 토큰 사용 여부 설정](#521-토큰-사용-여부-설정)
-  - [5.3. database.yml](#53-databaseyml)
+    - [5.2.2. TA 등록 비밀번호 설정](#522-ta-등록-비밀번호-설정)
+  - [5.3. application-databases.yml](#53-application-databasesyml)
     - [5.3.1. Spring Liquibase 설정](#531-spring-liquibase-설정)
     - [5.3.2. 데이터소스 설정](#532-데이터소스-설정)
     - [5.3.3. JPA 설정](#533-jpa-설정)
   - [5.4. application-logging.yml](#54-application-loggingyml)
     - [5.4.1. Logging Configuration](#541-logging-configuration)
   - [5.5. application-spring-docs.yml](#55-application-spring-docsyml)
-  - [5.6. applicaiton-wallet.yml](#56-applicaiton-walletyml)
+  - [5.6. application-wallet.yml](#56-application-walletyml)
     - [5.6.1. Wallet 접속 정보 설정](#561-wallet-접속-정보-설정)
-  - [5.7. applicaiton-blockchain.yml](#57-applicaiton-blockchainyml)
+  - [5.7. application-blockchain.yml](#57-application-blockchainyml)
   - [5.8. blockchain.properties](#58-blockchainproperties)
     - [5.8.1. 블록체인 연동 설정](#581-블록체인-연동-설정)
+  - [5.9. application-lss.yml](#59-application-lssyml)
 - [6. 프로파일 설정 및 사용](#6-프로파일-설정-및-사용)
   - [6.1. 프로파일 개요 (`sample`, `dev`)](#61-프로파일-개요-sample-dev)
     - [6.1.1. `sample` 프로파일](#611-sample-프로파일)
@@ -173,7 +175,7 @@ npm --version
 git clone https://github.com/OmniOneID/did-ta-server.git
 
 # 복제한 리포지토리로 이동
-cd did-tas-server
+cd did-ta-server
 ```
 
 > **참고 링크**
@@ -215,11 +217,12 @@ did-ta-server
     └── did-ta-server
         ├── gradle
         ├── libs
-            └── did-sdk-common-2.0.0.jar
+            └── did-common-sdk-server-3.0.0.jar
+            └── did-ta-sdk-server-3.0.0.jar
             └── did-blockchain-sdk-server-2.0.0.jar
             └── did-core-sdk-server-2.0.0.jar
-            └── did-crypto-sdk-server-2.0.0.jar
-            └── did-datamodel-server-2.0.0.jar
+            └── did-crypto-sdk-server-3.0.0.jar
+            └── did-datamodel-sdk-server-2.0.0.jar
             └── did-wallet-sdk-server-2.0.0.jar
             └── did-zkp-sdk-server-2.0.0.jar
         ├── sample
@@ -245,7 +248,7 @@ did-ta-server
 | ┖ installation          | 설치 및 설정 가이드                      |
 | ┖ db                    | 데이터베이스 ERD, 테이블 명세서          |
 | source                  | 소스 코드                                |
-| ┖ did-tas-server        | TA 서버 소스 코드 및 빌드 파일           |
+| ┖ did-ta-server         | TA 서버 소스 코드 및 빌드 파일           |
 | ┖ gradle                | Gradle 빌드 설정 및 스크립트             |
 | ┖ libs                  | 외부 라이브러리 및 의존성                |
 | ┖ sample                | 샘플 파일                                |
@@ -282,7 +285,7 @@ Open DID 프로젝트는 백엔드(Spring Boot 기반)와 프론트엔드(React 
 > - [IntelliJ IDEA 다운로드](https://www.jetbrains.com/idea/download/)
 
 #### 4.1.1.2. 프로젝트 열기
-- IntelliJ를 실행시키고 `File -> New -> Project from Existing Sources`를 선택합니다. 파일 선택 창이 나타나면 [3.1. 소스코드 복제](#31-소스코드-복제) 에서 복제한 리포지토리에서 'source/did-tas-server' 폴더를 선택합니다.
+- IntelliJ를 실행시키고 `File -> New -> Project from Existing Sources`를 선택합니다. 파일 선택 창이 나타나면 [3.1. 소스코드 복제](#31-소스코드-복제) 에서 복제한 리포지토리에서 'source/did-ta-server' 폴더를 선택합니다.
 - 프로젝트를 열면 build.gradle 파일이 자동으로 인식됩니다.
 - Gradle이 자동으로 필요한 의존성 파일들을 다운로드하며, 이 과정이 완료될 때까지 기다립니다.
 
@@ -352,7 +355,7 @@ npm run dev
 - gradlew를 사용하여 소스를 빌드합니다.
   ```shell
     # 복제한 리포지토리로의 소스폴더로 이동
-    cd source/did-tas-server
+    cd source/did-ta-server
 
     # Gradle Wrapper 실행 권한을 부여
     chmod 755 ./gradlew
@@ -371,7 +374,7 @@ npm run dev
       cd build/libs
       ls
     ```
-- 이 명령어는 `did-tas-server-2.0.0.jar` 파일을 생성합니다.
+- 이 명령어는 `did-ta-server-3.0.0.jar` 파일을 생성합니다.
 
 <br/>
 
@@ -379,7 +382,7 @@ npm run dev
 빌드된 JAR 파일을 사용하여 서버를 구동합니다:
 
 ```bash
-java -jar did-tas-server-2.0.0.jar
+java -jar did-ta-server-3.0.0.jar
 ```
 
 - 서버가 정상적으로 구동되면, 브라우저에서 http://localhost:8090/swagger-ui/index.html 주소로 이동하여 Swagger UI를 통해 API 문서가 제대로 표시되는지 확인합니다.
@@ -516,20 +519,29 @@ Spring Boot Actuator는 애플리케이션의 상태를 모니터링하고 관�
 
 ### 5.2.1. 토큰 사용 여부 설정
 
-* `spring.servlet.multipart.enabled`: 🔒 
+* `auth.token.enable`: 🔒 
     - 토큰 사용 여부를 설정합니다.
     - 용도: 인증 토큰을 사용할지 여부를 결정합니다. true로 설정하면 토큰 인증이 활성화되고, false로 설정하면 비활성화됩니다.
     - 예시: false
 
+### 5.2.2. TA 등록 비밀번호 설정
+
+* `ta.auth.registration-password`: 🔒 
+    - TA 등록(`request-enroll-tas`)에 사용하는 사전 배포 비밀번호를 설정합니다.
+    - 용도: 관리자 콘솔의 TA 등록 과정에서 입력값을 이 값과 대조합니다. 저장소의 기본값을 그대로 쓰지 말고 운영 환경에 맞는 값으로 바꾸세요.
+
 <br/>
 
-## 5.3. database.yml
+## 5.3. application-databases.yml
+
+현재 저장소의 `dev` 프로파일은 `application-databases.yml`, `sample` 프로파일은 `application-databases-sample.yml`을 사용합니다. 실제 DB 비밀번호와 API 키는 배포 환경에서 별도로 설정하고 예시 문서에 기록하지 마세요.
+
 - 역할: 데이터베이스의 연결 정보부터 Liquibase를 사용한 마이그레이션 설정, JPA 설정까지, 서버에서 데이터베이스를 어떻게 관리하고 운영할지를 정의합니다
 
 - 위치: `src/main/resources/config`
   
 ### 5.3.1. Spring Liquibase 설정 
-iquibase는 데이터베이스 마이그레이션을 관리하는 도구로, 데이터베이스 스키마의 변경 사항을 추적하고 자동으로 적용할 수 있도록 도와줍니다. 이를 통해 개발 및 운영 환경에서 데이터베이스 일관성을 유지할 수 있습니다.
+Liquibase는 데이터베이스 마이그레이션을 관리하는 도구로, 데이터베이스 스키마의 변경 사항을 추적하고 자동으로 적용할 수 있도록 도와줍니다. 이를 통해 개발 및 운영 환경에서 데이터베이스 일관성을 유지할 수 있습니다.
 
 * `spring.liquibase.change-log`: 🔒 
     - 데이터베이스 변경 로그 파일의 위치를 지정합니다. Liquibase가 데이터베이스 스키마 변경을 추적하고 적용하는 데 사용하는 로그 파일의 위치입니다.
@@ -539,7 +551,7 @@ iquibase는 데이터베이스 마이그레이션을 관리하는 도구로, 데
     - Liquibase 활성화 여부를 설정합니다. true로 설정 시 애플리케이션 시작 시 Liquibase가 실행되어 데이터베이스 마이그레이션을 수행합니다. `sample` 프로파일은 데이터베이스 연동을 하지 않으므로 false로 설정해야 합니다.
     - 예시: `true` [dev], `false` [sample]
 
-* `spring.liquibase.fall-on-error`: 🔒
+* `spring.liquibase.fail-on-error`: 🔒
     - Liquibase가 데이터베이스 마이그레이션을 수행하는 동안 오류가 발생했을 때의 동작을 제어합니다. `sample` 프로파일에서만 설정합니다.
     - 예시: `false` [sample]
 
@@ -562,13 +574,13 @@ iquibase는 데이터베이스 마이그레이션을 관리하는 도구로, 데
 
 * `spring.datasource.password`:  
     - 데이터베이스 접속 비밀번호입니다.
-    - 예시: `omn`
+    - 예시: `<DB_PASSWORD>`
 
 ---
-> Orchestrator를 통해 Database를 설치한 경우, 기본 접속 정보는 다음과 같이 설정됩니다.  
+> Orchestrator로 데이터베이스를 설치한 경우 실제 접속 정보는 설치 결과에서 확인합니다. 다음은 문서용 예시입니다.
 > - `url`: `jdbc:postgresql://localhost:5432/tas`  
 > - `username`: `omn`  
-> - `password`: `omn`
+> - `password`: `<DB_PASSWORD>`
 ---
 
 <br/>
@@ -686,7 +698,7 @@ logging:
 <br/>
 
 
-## 5.6. applicaiton-wallet.yml
+## 5.6. application-wallet.yml
 - 역할: 서버에서 사용하는 월렛 파일 정보를 설정합니다.
 
 - 위치: `src/main/resources/config`
@@ -702,13 +714,13 @@ logging:
     - 예시: `your_secure_wallet_password`
 
 ---
-> Orchestrator를 통해 월렛 파일을 생성하는 경우, 기본 비밀번호는 다음과 같이 설정됩니다.
-> - `password`: `omnioneopendid12!@`
+> Orchestrator를 통해 월렛 파일을 생성하는 경우, 실제 비밀번호는 설치 결과에서 확인합니다. 다음은 문서용 자리표시자입니다.
+> - `password`: `<WALLET_PASSWORD>`
 ---
 
 <br/>
 
-## 5.7. applicaiton-blockchain.yml
+## 5.7. application-blockchain.yml
 - 역할: 블록체인 연동 정보가 설정되어 있는 파일의 경로를 설정합니다.
 
 * `blockchain.file-path`:  
@@ -758,6 +770,21 @@ logging:
 
 <br/>
 
+## 5.9. application-lss.yml
+
+- 역할: LSS(Ledger Service Server) 연동을 설정합니다. `lss` 프로파일을 켜면 TA는 블록체인 대신 LSS를 저장소로 사용합니다.
+
+- 위치: `src/main/resources/config`
+
+- `lss.url`:
+  - LSS 서버 주소입니다.
+  - 예시: `http://127.0.0.1:8098`
+
+- LSS API Key:
+  - TA는 LSS API Key를 `X-API-Key` 헤더로 보냅니다. LSS에서 발급한 키를 관리자 콘솔의 Server Configuration에 `API_KEY_LSS`로 등록하세요.
+
+<br/>
+
 # 6. 프로파일 설정 및 사용
 
 ## 6.1. 프로파일 개요 (`sample`, `dev`)
@@ -793,7 +820,7 @@ TA 서버는 다양한 환경에서 실행될 수 있도록 `dev`와 `sample` �
 - **프로파일 지정:** 서버 구동 명령어에 `--spring.profiles.active={profile}` 옵션을 추가하여 원하는 프로파일을 활성화합니다.
   
   ```bash
-  java -jar build/libs/did-tas-server-2.0.0.jar --spring.profiles.active={profile}
+  java -jar build/libs/did-ta-server-3.0.0.jar --spring.profiles.active={profile}
   ```
 
 - **설정 적용:** 활성화된 프로파일에 따라 해당 설정 파일이 적용됩니다.
@@ -851,7 +878,7 @@ evm.network.url=http://host.docker.internal:8545
 > **host.docker.internal**은 Docker 컨테이너에서 호스트 머신을 가리키는 특별한 주소입니다.  
 > 컨테이너 내부에서 localhost는 컨테이너 자신을 의미하므로, 호스트에서 실행 중인 서비스(PostgreSQL, 블록체인)에 접근하려면 host.docker.internal을 사용해야 합니다.
 
-#### 4. application-database.yml 파일 수정
+#### 4. application-databases.yml 파일 수정
 ```yml
 spring:
   ... 생략
@@ -859,7 +886,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://host.docker.internal:5430/tas
     username: omn
-    password: omn
+    password: <DB_PASSWORD>
   ... 생략
 ```
 
@@ -940,6 +967,6 @@ docker-compose up -d
 
 
 <!-- References -->
-[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V2.0.0.0/OpenDID_Installation_Guide-V2.0.0.0_ko.md
+[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V3.0.0.0/OpenDID_Installation_Guide-V3.0.0.0_ko.md
 [DID Besu Contract]: https://github.com/OmniOneID/did-besu-contract
 [Open DID Admin Console Guide]: ../admin/OpenDID_TAAdmin_Operation_Guide.md

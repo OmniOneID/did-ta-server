@@ -88,6 +88,18 @@ export const getNavigationByStatus = (serverStatus: string | null): Navigation=>
           segment: 'credential-definition',
           title: 'Credential Definition Management',
         },
+        {
+          segment: 'certificate-vc',
+          title: 'Certification VC Management',
+        },
+        {
+          segment: 'oid4vci-issuers',
+          title: 'OID4VCI Credential Issuers',
+        },
+        {
+          segment: 'mdoc-issuers',
+          title: 'mDoc Trusted Issuers',
+        },
       ],
     },
     {
@@ -109,8 +121,30 @@ export const getNavigationByStatus = (serverStatus: string | null): Navigation=>
       ],
     },
     {
-      segment: 'admin-management',
-      title: 'Admin Management', 
+      segment: 'logs',
+      title: 'Log Management',
+      children: [
+        { segment: 'api', title: 'API Log' },
+        { segment: 'audit', title: 'Audit API Log' },
+      ],
+    },
+    {
+      segment: 'server-configuration',
+      title: 'Server Configuration',
+    },
+    {
+      segment: 'admins',
+      title: 'Admin Management',
+      children: [
+        {
+          segment: 'admin-management',
+          title: 'Admin Management',
+        },
+        {
+          segment: 'password-policy',
+          title: 'Password Policy Settings',
+        },
+      ],
     },
     {
       kind: 'divider',
