@@ -22,4 +22,5 @@ package org.omnione.did.base.db.constant;
 public enum AppStatus {
     ASSIGNED,
     CANCELLED,
+    DEACTIVATED,
 }

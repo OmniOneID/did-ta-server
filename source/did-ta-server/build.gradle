@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'org.omnione.did'
-version = '2.0.0'
+version = '3.0.0'
 
 java {
     sourceCompatibility = '21'
@@ -53,6 +53,7 @@ dependencies {
 
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
@@ -83,6 +84,9 @@ dependencies {
     annotationProcessor "jakarta.persistence:jakarta.persistence-api"
 
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
 }
 
 dependencyManagement {
@@ -151,4 +155,9 @@ tasks.named('processResources') {
     if (!Boolean.valueOf(skipFrontendBuild)) {
         dependsOn('npm_build', 'copyFrontResources')
     }
+}
+
+// ArticleLog targetId expressions refer to controller argument names.
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-parameters']
 }

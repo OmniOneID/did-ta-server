@@ -18,8 +18,8 @@ puppeteer:
 Open DID TA Server Installation And Operation Guide
 ==
 
-- Date: 2025-05-30
-- Version: v2.0.0
+- Date: 2026-11-06
+- Version: v3.0.0
 
 Table of Contents
 ==
@@ -54,7 +54,8 @@ Table of Contents
     - [5.1.5. Server Configuration](#515-server-configuration)
   - [5.2. application-auth.yml](#52-application-authyml)
     - [5.2.1. Token Usage Configuration](#521-token-usage-configuration)
-  - [5.3. database.yml](#53-databaseyml)
+    - [5.2.2. TA Registration Password Configuration](#522-ta-registration-password-configuration)
+  - [5.3. application-databases.yml](#53-application-databasesyml)
     - [5.3.1. Spring Liquibase Settings](#531-spring-liquibase-settings)
     - [5.3.2. Datasource Configuration](#532-datasource-configuration)
     - [5.3.3. JPA Configuration](#533-jpa-configuration)
@@ -66,6 +67,7 @@ Table of Contents
   - [5.7. application-blockchain.yml](#57-application-blockchainyml)
   - [5.8. blockchain.properties](#58-blockchainproperties)
     - [5.8.1. Blockchain Integration Configuration](#581-blockchain-integration-configuration)
+  - [5.9. application-lss.yml](#59-application-lssyml)
 - [6. Profile Configuration and Usage](#6-profile-configuration-and-usage)
   - [6.1. Profile Overview (`sample`, `dev`)](#61-profile-overview-sample-dev)
     - [6.1.1. `sample` Profile](#611-sample-profile)
@@ -179,7 +181,7 @@ Open the terminal and run the following commands to copy the TA server repositor
 git clone https://github.com/OmniOneID/did-ta-server.git
 
 # Navigate to the cloned repository
-cd did-tas-server
+cd did-ta-server
 ```
 
 > **Reference Links**
@@ -222,11 +224,12 @@ did-ta-server
     └── did-ta-server
         ├── gradle
         ├── libs
-            └── did-sdk-common-2.0.0.jar
+            └── did-common-sdk-server-3.0.0.jar
+            └── did-ta-sdk-server-3.0.0.jar
             └── did-blockchain-sdk-server-2.0.0.jar
             └── did-core-sdk-server-2.0.0.jar
-            └── did-crypto-sdk-server-2.0.0.jar
-            └── did-datamodel-server-2.0.0.jar
+            └── did-crypto-sdk-server-3.0.0.jar
+            └── did-datamodel-sdk-server-2.0.0.jar
             └── did-wallet-sdk-server-2.0.0.jar
             └── did-zkp-sdk-server-2.0.0.jar
         ├── sample
@@ -252,7 +255,7 @@ did-ta-server
 | ┖ installation          | Installation and configuration guide                    |
 | ┖ db                    | Database ERD and table specifications                   |
 | source                  | Source code                                              |
-| ┖ did-tas-server        | TA server source code and build files                   |
+| ┖ did-ta-server         | TA server source code and build files                   |
 | ┖ gradle                | Gradle build settings and scripts                       |
 | ┖ libs                  | External libraries and dependencies                     |
 | ┖ sample                | Sample files                                             |
@@ -292,7 +295,7 @@ The Open DID project is composed of a backend (based on Spring Boot) and a front
 #### 4.1.1.2. Open the Project
 
 - Launch IntelliJ and select `File -> New -> Project from Existing Sources`.  
-- When the file selection window opens, navigate to the `source/did-tas-server` folder cloned in [3.1. Clone the Repository](#31-clone-the-repository).
+- When the file selection window opens, navigate to the `source/did-ta-server` folder cloned in [3.1. Clone the Repository](#31-clone-the-repository).
 - IntelliJ will automatically recognize the `build.gradle` file.
 - Gradle will download the required dependencies automatically. Wait until the process is completed.
 
@@ -373,7 +376,7 @@ Use `gradlew` to build the source:
 
 ```shell
 # Navigate to the source folder of the cloned repository
-cd source/did-tas-server
+cd source/did-ta-server
 
 # Grant execute permissions to the Gradle Wrapper
 chmod 755 ./gradlew
@@ -395,7 +398,7 @@ cd build/libs
 ls
 ```
 
-You should see the file: `did-tas-server-2.0.0.jar`
+You should see the file: `did-ta-server-3.0.0.jar`
 
 <br/>
 
@@ -404,7 +407,7 @@ You should see the file: `did-tas-server-2.0.0.jar`
 Run the server using the built JAR file:
 
 ```bash
-java -jar did-tas-server-2.0.0.jar
+java -jar did-ta-server-3.0.0.jar
 ```
 
 Once the server is running, open your browser and visit [http://localhost:8090/swagger-ui/index.html](http://localhost:8090/swagger-ui/index.html) to check that the Swagger UI is working properly.
@@ -558,14 +561,23 @@ This section defines the port number on which the application will receive incom
 
 ### 5.2.1. Token Usage Configuration
 
-* `spring.servlet.multipart.enabled`: 🔒  
+* `auth.token.enable`: 🔒  
     - Sets whether token-based authentication should be enabled.  
     - Usage: If set to `true`, token authentication is enabled. If set to `false`, it is disabled.  
     - Example: `false`
 
+### 5.2.2. TA Registration Password Configuration
+
+* `ta.auth.registration-password`: 🔒  
+    - Sets the pre-distributed password used for TA registration (`request-enroll-tas`).  
+    - Usage: The value entered during TA registration in the admin console is compared with this value. Do not keep the default value in the repository; set one that suits your operating environment.  
+
 <br/>
 
-## 5.3. database.yml
+## 5.3. application-databases.yml
+
+The current repository uses `application-databases.yml` for the `dev` profile and `application-databases-sample.yml` for the `sample` profile. Set real database passwords and API keys in the deployment environment; do not put them in sample documentation.
+
 
 - Purpose: This file defines how the server connects to and manages the database, including connection details, Liquibase migration settings, and JPA behavior.
 
@@ -585,7 +597,7 @@ It ensures database consistency across development and production environments.
     - For the `sample` profile, it must be set to `false` because it doesn't use a real database.  
     - Example: `true` [dev], `false` [sample]
 
-* `spring.liquibase.fall-on-error`: 🔒  
+* `spring.liquibase.fail-on-error`: 🔒
     - Controls the behavior when an error occurs during migration. Only used in the `sample` profile.  
     - Example: `false` [sample]
 
@@ -610,13 +622,13 @@ This includes the database driver, URL, username, and password.
 
 * `spring.datasource.password`:  
     - The password for accessing the database.  
-    - Example: `omn`
+    - Example: `<DB_PASSWORD>`
 
 ---
-> If the database is installed via Orchestrator, the default connection information is as follows:  
+> If the database is installed via Orchestrator, obtain its actual connection details from the installation output. The following values are illustrative:
 > - `url`: `jdbc:postgresql://localhost:5432/tas`  
 > - `username`: `omn`  
-> - `password`: `omn`
+> - `password`: `<DB_PASSWORD>`
 ---
 
 <br/>
@@ -759,8 +771,8 @@ logging:
     - Example: `your_secure_wallet_password`
 
 ---
-> If the wallet file is created using the Orchestrator, the default password is as follows:  
-> - `password`: `omnioneopendid12!@`
+> If the wallet file is created using the Orchestrator, obtain its actual password from the installation output. The following is a placeholder:
+> - `password`: `<WALLET_PASSWORD>`
 ---
 
 <br/>
@@ -817,6 +829,21 @@ logging:
   - Example: 0x8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefbd1542c692be63
 <br/>
 
+## 5.9. application-lss.yml
+
+- Purpose: Configures integration with the LSS (Ledger Service Server). When the `lss` profile is active, the TA uses the LSS as its storage instead of the blockchain.
+
+- Location: `src/main/resources/config`
+
+- `lss.url`:
+  - LSS server address.
+  - Example: `http://127.0.0.1:8098`
+
+- LSS API Key:
+  - The TA sends the LSS API key in the `X-API-Key` header. Register the key issued by LSS as `API_KEY_LSS` in Server Configuration in the admin console.
+
+<br/>
+
 # 6. Profile Configuration and Usage
 
 ## 6.1. Profile Overview (`sample`, `dev`)
@@ -857,7 +884,7 @@ This section explains how to activate a specific profile depending on how the se
 - **Set profile:** Run the following command to activate the desired profile:
 
   ```bash
-  java -jar build/libs/did-tas-server-2.0.0.jar --spring.profiles.active={profile}
+  java -jar build/libs/did-ta-server-3.0.0.jar --spring.profiles.active={profile}
   ```
 
 - **Apply settings:** The specified profile will be used during execution.
@@ -916,7 +943,7 @@ evm.network.url=http://host.docker.internal:8545
 > **host.docker.internal** is a special address that points to the host machine from within a Docker container.  
 > Since localhost inside a container refers to the container itself, you must use host.docker.internal to access services (PostgreSQL, blockchain) running on the host.
 
-#### 4. Modify application-database.yml file
+#### 4. Modify application-databases.yml file
 ```yml
 spring:
  ... (omitted)
@@ -924,7 +951,7 @@ spring:
    driver-class-name: org.postgresql.Driver
    url: jdbc:postgresql://host.docker.internal:5430/tas
    username: omn
-   password: omn
+   password: <DB_PASSWORD>
  ... (omitted)
 ```
 
@@ -1004,6 +1031,6 @@ docker-compose up -d
 This command runs the PostgreSQL container in the background. Based on the configured environment variables, the PostgreSQL server will start and the database will be ready for use. You can then proceed to connect your application to this database.
 
 <!-- References -->
-[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/develop/release-V2.0.0.0/OpenDID_Installation_Guide-V2.0.0.0_ko.md
+[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V3.0.0.0/OpenDID_Installation_Guide-V3.0.0.0.md
 [DID Besu Contract]: https://github.com/OmniOneID/did-besu-contract
-[Open DID Admin Console Guide]: ../admin/OpenDID_TAAdmin_InstallationAndOperation_Guide_ko.md
+[Open DID Admin Console Guide]: ../admin/OpenDID_TAAdmin_Operation_Guide_ko.md

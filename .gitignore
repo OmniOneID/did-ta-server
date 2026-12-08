@@ -248,4 +248,9 @@ src/main/resources/static/
 .history
 .ionide
 
+CLAUDE.md
+
 # End of https://www.toptal.com/developers/gitignore/api/react,visualstudiocode
+
+### Frontend build output ###
+**/src/main/resources/static/

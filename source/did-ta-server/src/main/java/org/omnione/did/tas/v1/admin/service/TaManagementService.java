@@ -31,9 +31,9 @@ import org.omnione.did.base.exception.ErrorCode;
 import org.omnione.did.base.exception.OpenDidException;
 import org.omnione.did.base.property.SetupProperty;
 import org.omnione.did.base.property.TaAuthProperty;
-import org.omnione.did.base.util.BaseCoreDidUtil;
-import org.omnione.did.base.util.BaseCoreVcUtil;
-import org.omnione.did.base.util.BaseDigestUtil;
+import org.omnione.did.common.util.did.BaseCoreDidUtil;
+import org.omnione.did.common.util.vc.BaseCoreVcUtil;
+import org.omnione.did.common.util.digest.BaseDigestUtil;
 import org.omnione.did.core.data.rest.DidKeyInfo;
 import org.omnione.did.core.manager.DidManager;
 import org.omnione.did.data.model.did.DidDocument;
@@ -100,9 +100,16 @@ public class TaManagementService {
             return TasInfoResDto.fromEntity(existedTas);
         }
 
-        log.debug("\t--> Finding TAS DID Document");
+        if (existedTas.getStatus() == TasStatus.CERTIFICATE_VC_REQUIRED) {
+            log.debug("\t--> Returning TAS info without certificate VC");
+            DidDocument tasDidDocument = findTasDidDocument(existedTas);
+            return TasInfoResDto.fromEntity(existedTas, tasDidDocument);
+        }
+
+        log.debug("\t--> Returning complete TAS info with DID document and certificate VC");
         DidDocument tasDidDocument = findTasDidDocument(existedTas);
-        return TasInfoResDto.fromEntity(existedTas, tasDidDocument);
+        String certificateVc = certificateVcQueryService.findCertificateVc().getVc();
+        return TasInfoResDto.fromEntity(existedTas, tasDidDocument, certificateVc);
     }
 
     /**

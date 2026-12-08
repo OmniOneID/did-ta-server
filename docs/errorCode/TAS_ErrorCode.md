@@ -19,13 +19,14 @@ puppeteer:
 TAS Server Error Code
 ==
 
-- Date: 2025-05-29
-- Version: v2.0.0
+- Date: 2026-11-06
+- Version: v3.0.0
 
 | Version | Date       | Changes         |
 | ------- | ---------- | --------------- |
 | v1.0.0  | 2024-08-20 | Initial version |
 | v2.0.0  | 2025-05-29 | update error    |
+| v3.0.0  | 2026-11-06 | Added server configuration and issuer list error codes, and aligned the table with ErrorCode.java |
 
 <div style="page-break-after: always;"></div>
 
@@ -122,7 +123,7 @@ public class ErrorResponse {
 | SSRVTRA12009 | Invalid DID Document version.                          | -           | Confirm the DID document version is correct.        |
 | SSRVTRA12010 | Failed to authenticate: password is incorrect.         | -           | Check the provided password for accuracy.           |
 | SSRVTRA12011 | The requested DID does not match the DID in the Offer. | -           | Check the DID in the request matches the Offer.     |
-| SSRVTRA12012 | Failed to find allowed CA list.                        | -           | Check the CA list is configured correctly.          |
+| SSRVTRA12012 | Failed to find allowed CA list                         | -           | Check the CA list is configured correctly.          |
 
 
 ### 1-4. TAS (13000 ~ 13499)
@@ -170,7 +171,7 @@ public class ErrorResponse {
 | SSRVTRA14007 | Failed to process the 'request-enroll-entity' API request.                | -           | Check the 'request-enroll-entity' API process.            |
 | SSRVTRA14008 | Failed to register quick entity.                                          | -           | Check quick entity registration process.                  |
 | SSRVTRA14009 | Failed to register entity: entity name is already registered.             | -           | Avoid duplicate entity names.                             |
-| SSRVTRA14010 | Failed to find entity DID Document: o registration request has been made. | -           | Check entity DID Document registration.                   |
+| SSRVTRA14010 | Failed to find entity DID Document: no registration request has been made. | -           | Check entity DID Document registration.                   |
 | SSRVTRA14011 | Failed to register DID from entity.                                       | -           | Verify entity DID registration logic.                     |
 | SSRVTRA14012 | Failed to approve entity DID Document.                                    | -           | Check entity DID Document approval flow.                  |
 | SSRVTRA14013 | Failed to delete entity: entity is not deletable.                         | -           | Confirm entity can be deleted.                            |
@@ -256,10 +257,6 @@ public class ErrorResponse {
 | SSRVTRA17017  | Failed to process the 'confirm-restore-diddoc' API request.    | -           | Check the 'confirm-restore-diddoc' API process.            |
 | SSRVTRA17018  | Failed to process the 'retrieve-kyc' API request.              | -           | Check the 'retrieve-kyc' API process.                      |
 | SSRVTRA17019  | Failed to process the 'offer-restore-did-push' API request.    | -           | Check the 'offer-restore-did-push' API process.            |
-| SSRVTRA17020  | Failed to process the 'offer-restore-did-email' API request.   | -           | Check the 'offer-restore-did-email' API process.           |
-| SSRVTRA17021  | Failed to process the 'update-push-token' API request.         | -           | Check the 'update-push-token' API process.                 |
-| SSRVTRA17022  | Failed to process the 'update-diddoc-deactivated' API request. | -           | Check the 'update-diddoc-deactivated' API process.         |
-| SSRVTRA117023 | Failed to process the 'update-diddoc-revoked' API request.     | -           | Check the 'update-diddoc-revoked' API process.             |
 
 ### 1-12. Wallet (17500 ~ 17999)
 | Error Code   | Error Message                                                | Description | Action Required                                            |
@@ -273,7 +270,7 @@ public class ErrorResponse {
 | SSRVTRA17506 | Failed to generate wallet signature.                         | -           | Check the wallet signature generation process.             |
 | SSRVTRA17507 | Failed to establish wallet connection.                       | -           | Ensure proper wallet connection setup.                     |
 | SSRVTRA17508 | Failed to authenticate wallet: wallet ID does not match.     | -           | Verify the wallet ID used for authentication.              |
-| SSRVTRA17509 | Failed to get File wallet manager.                           | -           | Check the retrieval process for the File wallet manager.   |
+| SSRVTRA17509 | Failed to get File wallet manager                            | -           | Check the retrieval process for the File wallet manager.   |
 | SSRVTRA17510 | Failed to process the 'request-register-wallet' API request. | -           | Check the 'request-register-wallet' API request.           |
 | SSRVTRA17511 | Failed to create wallet: wallet already exists.              | -           | Avoid duplicate wallet creation.                           |
 | SSRVTRA17512 | Failed to create wallet: invalid wallet file path.           | -           | Check wallet file path format.                             |
@@ -345,6 +342,8 @@ public class ErrorResponse {
 | SSRVTRA18535 | Failed to process certificate VC: invalid JSON format.     | -           | Verify JSON structure of certificate VC.                          |
 | SSRVTRA18536 | Failed to retrieve Credential Schema.                      | -           | Check Credential Schema retrieval logic.                          |
 | SSRVTRA18536 | Failed to retrieve Credential Definition.                  | -           | Check Credential Definition retrieval logic.                      |
+| SSRVTRA18537 | Failed to register VC schema. | -           | Check the VC schema registration process. |
+| SSRVTRA18538 | Failed to find VC schema | -           | Check that the VC schema exists. |
 
 ### 1-15. Token (19000 ~ 19499)
 | Error Code   | Error Message                                             | Description | Action Required                                       |
@@ -363,12 +362,24 @@ public class ErrorResponse {
 | SSRVTRA19500 | Failed to process the 'get-vcplan-list' API request.     | -           | Check the 'get-vcplan-list' API request processing.  |
 | SSRVTRA19501 | Failed to process the 'get-vcplan' API request.          | -           | Check the 'get-vcplan' API request processing.       |
 | SSRVTRA19502 | Failed to process the 'get-allowed-ca-list' API request. | -           | Check the 'get-allowed-ca-list' API request process. |
+| SSRVTRA19503 | Failed to find allowed CA: allowed CA list not found. | -           | Check that the allowed CA list is registered. |
+| SSRVTRA19504 | Failed to find certificate VC: certificate VC not found. | -           | Check that the certificate VC is registered in the list. |
+| SSRVTRA19505 | Failed to register certificate VC to list. | -           | Check the process for registering certificate VCs in the list. |
+| SSRVTRA19506 | Invalid certificate VC. | -           | Check the certificate VC format. |
 
 ### 1-17. Notification Provider (20000 ~ 20499)
 | Error Code   | Error Message                                   | Description | Action Required                                |
 | ------------ | ----------------------------------------------- | ----------- | ---------------------------------------------- |
 | SSRVTRA20000 | Failed to process the 'send-email' API request. | -           | Check the 'send-email' API request processing. |
 | SSRVTRA20001 | Failed to process the 'send-push' API request.  | -           | Check the 'send-push' API request processing.  |
+| SSRVTRA20002 | Failed to find notification template: requested template not found. | -           | Check that the notification template is registered. |
+| SSRVTRA20003 | Failed to register push configuration. | -           | Check the push configuration registration process. |
+| SSRVTRA20004 | Failed to register email configuration. | -           | Check the email configuration registration process. |
+| SSRVTRA20005 | Failed to find email configuration | -           | Check that the email configuration is registered. |
+| SSRVTRA20020 | Failed to process the 'offer-restore-did-email' API request.   | -           | Check the 'offer-restore-did-email' API process.           |
+| SSRVTRA20021 | Failed to process the 'update-push-token' API request.         | -           | Check the 'update-push-token' API process.                 |
+| SSRVTRA20022 | Failed to process the 'update-diddoc-deactivated' API request. | -           | Check the 'update-diddoc-deactivated' API process.         |
+| SSRVTRA20023 | Failed to process the 'update-diddoc-revoked' API request.     | -           | Check the 'update-diddoc-revoked' API process.             |
 
 ### 1-18. KYC (20500 ~ 20999)
 | Error Code   | Error Message                              | Description | Action Required                 |
@@ -383,11 +394,34 @@ public class ErrorResponse {
 | SSRVTRA21001 | Failed to register admin: admin is already registered. | -           | Avoid duplicate admin registration. |
 
 
+### 1-20–1-22. Additional Error Codes (current ErrorCode.java)
+
+| Error Code | Symbol | HTTP | Error Message |
+| --- | --- | --- | --- |
+| `SSRVTRA21501` | `SERVER_CONFIG_KEY_NOT_FOUND` | 400 | Server configuration key not found. |
+| `SSRVTRA22000` | `VCI_ISSUER_NOT_FOUND` | 404 | Credential Issuer registration was not found. |
+| `SSRVTRA22001` | `VCI_ISSUER_ALREADY_EXISTS` | 409 | Credential Issuer is already registered. |
+| `SSRVTRA22002` | `VCI_ISSUER_INVALID_URI` | 400 | Credential Issuer URI is invalid. |
+| `SSRVTRA22003` | `VCI_METADATA_URI_INVALID` | 400 | Credential Issuer Metadata URI is invalid. |
+| `SSRVTRA22004` | `VCI_USER_INITIATION_URI_INVALID` | 400 | User Initiation URI is invalid. |
+| `SSRVTRA22005` | `VCI_STATUS_TRANSITION_INVALID` | 400 | Credential Issuer status transition is not allowed. |
+| `SSRVTRA22006` | `VCI_STATUS_REASON_REQUIRED` | 400 | A reason is required for this status transition. |
+| `SSRVTRA22500` | `MDOC_ISSUER_NOT_FOUND` | 404 | mDoc Issuer registration was not found. |
+| `SSRVTRA22501` | `MDOC_ISSUER_ALREADY_EXISTS` | 409 | Entity is already registered as an mDoc Issuer. |
+| `SSRVTRA22502` | `MDOC_ISSUER_ENTITY_NOT_ELIGIBLE` | 400 | Entity must be an enrolled Issuer (role ISSUER, status COMPLETED). |
+| `SSRVTRA22503` | `MDOC_ISSUER_DOCTYPE_INVALID` | 400 | docTypes must contain at least one valid docType. |
+| `SSRVTRA22504` | `MDOC_ISSUER_STATUS_TRANSITION_INVALID` | 400 | mDoc Issuer status transition is not allowed. |
+| `SSRVTRA22505` | `MDOC_ISSUER_STATUS_REASON_REQUIRED` | 400 | A reason is required for this status transition. |
+| `SSRVTRA22507` | `MDOC_ISSUER_METADATA_URI_INVALID` | 400 | Issuer metadata URL must be a valid HTTP or HTTPS URL. |
+| `SSRVTRA22508` | `MDOC_ISSUER_METADATA_UNAVAILABLE` | 400 | Failed to retrieve issuer metadata from the URL. |
+| `SSRVTRA22509` | `MDOC_ISSUER_METADATA_NO_MDOC` | 400 | Issuer metadata declares no mso_mdoc docType. |
+| `SSRVTRA22510` | `MDOC_ISSUER_DOCTYPE_NOT_DECLARED` | 400 | docTypes must be declared as mso_mdoc in the issuer metadata. |
+
 ### 1-99. Other Errors (90000 ~ 99999)
 
 | Error Code   | Error Message                                  | Description | Action Required                     |
 | ------------ | ---------------------------------------------- | ----------- | ----------------------------------- |
-| SSRVTRA90000 | Failed to find file: requested file not found. | -           | Check file existence.               |
+| SSRVTRA0000  | Failed to find file: requested file not found. | -           | Check file existence.               |
 | SSRVTRA90001 | Temporary error code: to be replaced.          | -           | Replace with a specific error code. |
 | SSRVTRA90002 | Failed to process file: I/O error occurred.    | -           | Check file I/O process.             |
 | SSRVTRA90003 | An unknown server error has occurred.          | -           | Investigate unknown server errors.  |
