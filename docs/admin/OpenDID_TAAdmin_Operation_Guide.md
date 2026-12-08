@@ -19,7 +19,7 @@ Open DID TA Admin Console Guide
 ==
 
 - Date: 2026-11-06
-- Version: v3.0.2
+- Version: v3.0.0
 
 Revision History
 ==
@@ -34,10 +34,10 @@ Revision History
 |         |            | Added `3.1.17. App List` section                      |
 |         |            | Added `3.1.18. Wallet List` section                   |
 | v2.0.0  | 2025-05-30 | Added Credential Schema and Credential Definition sections. |
-| v3.0.0  | 2026-10-29 | Updated console menus, password policy, and current screen captures. |
-| v3.0.1  | 2026-10-30 | Added API Log and Audit API Log guidance. |
-| v3.0.2  | 2026-11-06 | Retook the screen examples, expanded the Certification VC, OID4VCI, mDoc, Server Configuration, Password Policy, and Log sections with item tables, and aligned earlier sections with the screens. |
-| v3.0.2  | 2026-11-04 | Corrected the registration guidance and the `QUICK REGISTER` prerequisites and behavior in `3.2. Entity Management`. |
+| v3.0.0  | 2026-11-06 | Updated console menus, password policy, and current screen captures. |
+|         |            | Added API Log and Audit API Log guidance. |
+|         |            | Corrected the registration guidance and the `QUICK REGISTER` prerequisites and behavior in `3.2. Entity Management`. |
+|         |            | Retook the screen examples, expanded the Certification VC, OID4VCI, mDoc, Server Configuration, Password Policy, and Log sections with item tables, and aligned earlier sections with the screens. |
 
 Table of Contents
 ==
@@ -1502,7 +1502,7 @@ In addition to the list items, the detail dialog shows the following.
 
 > Logs are created from API calls that use `@ArticleLog` on the server. If the result is `FAIL`, check the status code in API Log and the detail message of that log.
 
-[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V2.0.0.0/OpenDID_Installation_Guide-V2.0.0.0.md
+[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V3.0.0.0/OpenDID_Installation_Guide-V3.0.0.0.md
 
 
 

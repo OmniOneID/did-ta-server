@@ -19,7 +19,7 @@ Open DID TA Admin Console Guide
 ==
 
 - Date: 2026-11-06
-- Version: v3.0.2
+- Version: v3.0.0
 
 개정 이력
 ==
@@ -35,10 +35,10 @@ Open DID TA Admin Console Guide
 |        |            | `3.1.18. Wallet List` 장 추가          |
 | v2.0.0 | 2025-05-30 | `3.16. Credential Schema List`에서 Credential Schema 장 추가 |
 |        |            | `3.16. Credential Definition List`에서 Credential Definition 장 추가  |
-| v3.0.0 | 2026-10-29 | 현재 Admin Console 화면 반영, 신규 관리 메뉴 및 비밀번호 정책 추가, 화면 캡처 갱신 |
-| v3.0.1 | 2026-10-30 | API Log 및 Audit API Log 메뉴와 조회 방법 추가 |
-| v3.0.2 | 2026-11-06 | 화면 예시 재촬영, Certification VC·OID4VCI·mDoc·Server Configuration·Password Policy·Log 절을 항목 표로 보강, 앞 절 입력 제약과 항목을 화면과 일치시킴 |
-| v3.0.2 | 2026-11-04 | `3.2. Entity Management`의 등록 안내와 `QUICK REGISTER` 사전 준비·동작 설명 수정 |
+| v3.0.0 | 2026-11-06 | 현재 Admin Console 화면 반영, 신규 관리 메뉴 및 비밀번호 정책 추가, 화면 캡처 갱신 |
+|        |            | API Log 및 Audit API Log 메뉴와 조회 방법 추가 |
+|        |            | `3.2. Entity Management`의 등록 안내와 `QUICK REGISTER` 사전 준비·동작 설명 수정 |
+|        |            | 화면 예시 재촬영, Certification VC·OID4VCI·mDoc·Server Configuration·Password Policy·Log 절을 항목 표로 보강, 앞 절 입력 제약과 항목을 화면과 일치시킴 |
 
 
 
@@ -1530,5 +1530,5 @@ TA 등록이 완료되면 사이드바의 `Log Management`에서 API 호출 기�
 
 > 로그는 서버의 `@ArticleLog`가 적용된 API 호출에서 생성됩니다. 결과가 `FAIL`이면 API Log의 상태 코드와 해당 로그의 상세 메시지를 확인하세요.
 
-[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V2.0.0.0/OpenDID_Installation_Guide-V2.0.0.0_ko.md
+[Open DID Installation Guide]: https://github.com/OmniOneID/did-release/blob/main/release-V3.0.0.0/OpenDID_Installation_Guide-V3.0.0.0_ko.md
 
