@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import App from './App';
 import Layout from './layout/Layout';
 import AdminManagementPage from './pages/admins/AdminManagementPage';
+import PasswordPolicyManagementPage from './pages/admins/password-policy/PasswordPolicyManagementPage';
 import ApiSettingsRedirect from './pages/api/ApiSettingsPage';
 import KeyExchangePolicyPage from './pages/api/key-exchange-policy/KeyExchangePolicyPage';
 import ExpirationSettingsPage from './pages/api/token-expiry/ExpirationSettingsPage';
@@ -42,6 +43,17 @@ import CredentialSchemaDetailPage from './pages/list-provider/credential-schema/
 import CredentialSchemaManagementPage from './pages/list-provider/credential-schema/CredentialSchemaManagementPage';
 import CredentialDefinitionDetailPage from './pages/list-provider/credential-definition/CredentialDefinitionDetailPage';
 import CredentialDefinitionManagementPage from './pages/list-provider/credential-definition/CredentialDefinitionManagementPage';
+import CertificateVcManagementPage from './pages/list-provider/certificate-vc/CertificateVcManagementPage';
+import CertificateVcDetailPage from './pages/list-provider/certificate-vc/CertificateVcDetailPage';
+import ApiLogManagementPage from './pages/log/ApiLogManagementPage';
+import AuditApiLogManagementPage from './pages/log/AuditApiLogManagementPage';
+import ServerConfigurationPage from './pages/server-configuration/ServerConfigurationPage';
+import Oid4vciIssuerManagementPage from './pages/list-provider/oid4vci-issuer/Oid4vciIssuerManagementPage';
+import Oid4vciIssuerDetailPage from './pages/list-provider/oid4vci-issuer/Oid4vciIssuerDetailPage';
+import Oid4vciIssuerFormPage from './pages/list-provider/oid4vci-issuer/Oid4vciIssuerFormPage';
+import MdocIssuerManagementPage from './pages/list-provider/mdoc-issuer/MdocIssuerManagementPage';
+import MdocIssuerDetailPage from './pages/list-provider/mdoc-issuer/MdocIssuerDetailPage';
+import MdocIssuerFormPage from './pages/list-provider/mdoc-issuer/MdocIssuerFormPage';
 
 const router = createBrowserRouter([
   {
@@ -164,15 +176,71 @@ const router = createBrowserRouter([
             Component: CredentialDefinitionManagementPage,
           },
           {
-            path: 'admin-management/admin-registration',
+            path: 'list-settings/certificate-vc/:id',
+            Component: CertificateVcDetailPage,
+          },
+          {
+            path: 'list-settings/certificate-vc',
+            Component: CertificateVcManagementPage,
+          },
+          {
+            path: 'list-settings/oid4vci-issuers/:id/edit',
+            Component: Oid4vciIssuerFormPage,
+          },
+          {
+            path: 'list-settings/oid4vci-issuers/:id',
+            Component: Oid4vciIssuerDetailPage,
+          },
+          {
+            path: 'list-settings/oid4vci-issuers',
+            Component: Oid4vciIssuerManagementPage,
+          },
+          {
+            path: 'list-settings/mdoc-issuers/new',
+            Component: MdocIssuerFormPage,
+          },
+          {
+            path: 'list-settings/mdoc-issuers/:id/edit',
+            Component: MdocIssuerFormPage,
+          },
+          {
+            path: 'list-settings/mdoc-issuers/:id',
+            Component: MdocIssuerDetailPage,
+          },
+          {
+            path: 'list-settings/mdoc-issuers',
+            Component: MdocIssuerManagementPage,
+          },
+          {
+            path: 'admins/admin-management/admin-registration',
             Component: AdminRegisterPage,
           },
           {
-            path: 'admin-management/:id',
+            path: 'admins/admin-management/:id',
             Component: AdminDetailPage,
           },
           {
-            path: 'admin-management',
+            path: '/logs/api',
+            Component: ApiLogManagementPage,
+          },
+          {
+            path: '/logs/audit',
+            Component: AuditApiLogManagementPage,
+          },
+          {
+            path: 'server-configuration',
+            Component: ServerConfigurationPage,
+          },
+          {
+            path: 'admins/admin-management',
+            Component: AdminManagementPage,
+          },
+          {
+            path: 'admins/password-policy',
+            Component: PasswordPolicyManagementPage,
+          },
+          {
+            path: 'admins',
             Component: AdminManagementPage,
           },
           {

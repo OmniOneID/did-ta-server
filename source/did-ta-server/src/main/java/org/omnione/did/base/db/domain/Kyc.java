@@ -17,6 +17,8 @@ package org.omnione.did.base.db.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,6 +30,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import org.antlr.v4.runtime.misc.NotNull;
+import org.omnione.did.base.db.constant.KycVerificationType;
 
 import java.io.Serializable;
 
@@ -53,6 +56,13 @@ public class Kyc extends BaseEntity implements Serializable {
     @Column(name = "enabled", nullable = false)
     private Boolean enabled;
 
-    @Column(name = "server_url", nullable = false, length = 2000)
+    @Column(name = "server_url", length = 2000)
     private String serverUrl;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "verification_type", nullable = false, length = 50)
+    private KycVerificationType kycVerificationType;
+
+    @Column(name = "signer_did", length = 200)
+    private String signerDid;
 }

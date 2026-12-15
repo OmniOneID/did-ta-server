@@ -30,5 +30,25 @@
   <include file="set.2/admin-2phase-list_credential_definition.xml" relativeToChangelogFile="true" />
   <include file="set.2/admin-2phase-list_vc_plan.xml" relativeToChangelogFile="true" />
   <include file="set.2/admin-2phase_admin.xml" relativeToChangelogFile="true"/>
+  <include file="set.3/create-table_server_config.xml" relativeToChangelogFile="true"/>
+  <include file="set.4/create-table_admin_password_policy.xml" relativeToChangelogFile="true"/>
+  <include file="set.4/alter-table_admin_add_password_fields.xml" relativeToChangelogFile="true"/>
+  <include file="set.4/update-password_reset_reason_admin.xml" relativeToChangelogFile="true"/>
+  <include file="set.5/create-table_list_certificate_vc.xml" relativeToChangelogFile="true"/>
+  <include file="set.6/add-columns_kyc.xml" relativeToChangelogFile="true"/>
+  <include file="set.7/alter-column_kyc_server_url_nullable.xml" relativeToChangelogFile="true"/>
+  <include file="set.8/add-column_entity_dn.xml" relativeToChangelogFile="true"/>
+  <include file="set.8/add-column_entity_published_certificate_url.xml" relativeToChangelogFile="true"/>
+  <include file="set.8/add-column_tas_dn.xml" relativeToChangelogFile="true"/>
+  <include file="set.8/add-column_tas_published_certificate_url.xml" relativeToChangelogFile="true"/>
+  <include file="set.9/create-table_list_oid4vci_issuer.xml" relativeToChangelogFile="true"/>
+  <include file="set.9/create-table_list_oid4vci_issuer_status_history.xml" relativeToChangelogFile="true"/>
+  <include file="set.10/create-table_list_mdoc_issuer.xml" relativeToChangelogFile="true"/>
+  <include file="set.10/create-table_list_mdoc_issuer_doc_type.xml" relativeToChangelogFile="true"/>
+  <include file="set.10/create-table_list_mdoc_issuer_status_history.xml" relativeToChangelogFile="true"/>
+  <include file="set.10/add-column_list_mdoc_issuer_metadata_uri.xml" relativeToChangelogFile="true"/>
 
+  <include file="set.11/create-table_api_log.xml" relativeToChangelogFile="true"/>
+  <include file="set.11/add-column_admin_session_version.xml" relativeToChangelogFile="true"/>
+  <include file="set.11/expand_admin_login_password.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

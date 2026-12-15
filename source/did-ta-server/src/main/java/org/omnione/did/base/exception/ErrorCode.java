@@ -95,7 +95,7 @@ public enum ErrorCode {
     FAIL_TO_REQUEST_ENROLL_ENTITY("SSRVTRA14007", "Failed to process the 'request-enroll-entity' API request.", 500),
     FAILED_TO_REGISTER_QUICK_ENTITY("SSRVTRA14008", "Failed to register quick entity.", 500),
     ENTITY_NAME_ALREADY_REGISTERED("SSRVTRA14009", "Failed to register entity: entity name is already registered.", 400),
-    ENTITY_DID_DOCUMENT_NOT_FOUND("SSRVTRA14010", "Failed to find entity DID Document: o registration request has been made.", 400),
+    ENTITY_DID_DOCUMENT_NOT_FOUND("SSRVTRA14010", "Failed to find entity DID Document: no registration request has been made.", 400),
     FAILED_TO_REGISTER_DID_FROM_ENTITY("SSRVTRA14011", "Failed to register DID from entity.", 500),
     FAILED_TO_APPROVE_ENTITY_DID_DOCUMENT("SSRVTRA14012", "Failed to approve entity DID Document.", 500),
     ENTITY_NOT_DELETABLE("SSRVTRA14013", "Failed to delete entity: entity is not deletable.", 400),
@@ -277,6 +277,9 @@ public enum ErrorCode {
     FAILED_API_GET_VCPLAN("SSRVTRA19501", "Failed to process the 'get-vcplan' API request.", 500),
     FAILED_API_GET_ALLOWED_CA_LIST("SSRVTRA19502", "Failed to process the 'get-allowed-ca-list' API request.", 500),
     LIST_ALLOWED_CA_NOT_FOUND("SSRVTRA19503", "Failed to find allowed CA: allowed CA list not found.", 500),
+    LIST_CERTIFICATE_VC_NOT_FOUND("SSRVTRA19504", "Failed to find certificate VC: certificate VC not found.", 500),
+    FAILED_TO_REGISTER_CERTIFICATE_VC("SSRVTRA19505", "Failed to register certificate VC to list.", 500),
+    INVALID_CERTIFICATE_VC("SSRVTRA19506", "Invalid certificate VC.", 500),
 
     // 15. Notification-related errors (20000 ~ 20499)
     FAILED_API_SEND_EMAIL("SSRVTRA20000", "Failed to process the 'send-email' API request.", 500),
@@ -293,6 +296,30 @@ public enum ErrorCode {
     // 17. Admin-related errors (21000 ~ 21499)
     ADMIN_INFO_NOT_FOUND("SSRVTRA21000", "Failed to find admin: admin is not registered.", 400),
     ADMIN_ALREADY_EXISTS("SSRVTRA21001", "Failed to register admin: admin is already registered.", 400),
+
+    // 18. Server config errors (21500 ~ 21999)
+    SERVER_CONFIG_KEY_NOT_FOUND("SSRVTRA21501", "Server configuration key not found.", 400),
+
+    // 19. OID4VCI issuer list errors (22000 ~ 22499)
+    OID4VCI_ISSUER_NOT_FOUND("SSRVTRA22000", "Credential Issuer registration was not found.", 404),
+    OID4VCI_ISSUER_ALREADY_EXISTS("SSRVTRA22001", "Credential Issuer is already registered.", 409),
+    OID4VCI_ISSUER_INVALID_URI("SSRVTRA22002", "Credential Issuer URI is invalid.", 400),
+    OID4VCI_METADATA_URI_INVALID("SSRVTRA22003", "Credential Issuer Metadata URI is invalid.", 400),
+    OID4VCI_USER_INITIATION_URI_INVALID("SSRVTRA22004", "User Initiation URI is invalid.", 400),
+    OID4VCI_STATUS_TRANSITION_INVALID("SSRVTRA22005", "Credential Issuer status transition is not allowed.", 400),
+    OID4VCI_STATUS_REASON_REQUIRED("SSRVTRA22006", "A reason is required for this status transition.", 400),
+
+    // 20. mDoc issuer list errors (22500 ~ 22999)
+    MDOC_ISSUER_NOT_FOUND("SSRVTRA22500", "mDoc Issuer registration was not found.", 404),
+    MDOC_ISSUER_ALREADY_EXISTS("SSRVTRA22501", "Entity is already registered as an mDoc Issuer.", 409),
+    MDOC_ISSUER_ENTITY_NOT_ELIGIBLE("SSRVTRA22502", "Entity must be an enrolled Issuer (role ISSUER, status COMPLETED).", 400),
+    MDOC_ISSUER_DOCTYPE_INVALID("SSRVTRA22503", "docTypes must contain at least one valid docType.", 400),
+    MDOC_ISSUER_STATUS_TRANSITION_INVALID("SSRVTRA22504", "mDoc Issuer status transition is not allowed.", 400),
+    MDOC_ISSUER_STATUS_REASON_REQUIRED("SSRVTRA22505", "A reason is required for this status transition.", 400),
+    MDOC_ISSUER_METADATA_URI_INVALID("SSRVTRA22507", "Issuer metadata URL must be a valid HTTP or HTTPS URL.", 400),
+    MDOC_ISSUER_METADATA_UNAVAILABLE("SSRVTRA22508", "Failed to retrieve issuer metadata from the URL.", 400),
+    MDOC_ISSUER_METADATA_NO_MDOC("SSRVTRA22509", "Issuer metadata declares no mso_mdoc docType.", 400),
+    MDOC_ISSUER_DOCTYPE_NOT_DECLARED("SSRVTRA22510", "docTypes must be declared as mso_mdoc in the issuer metadata.", 400),
 
     // 99. Miscellaneous errors (90000 ~ 99999)
     FILE_NOT_FOUND("SSRVTRA0000", "Failed to find file: requested file not found.", 400),
